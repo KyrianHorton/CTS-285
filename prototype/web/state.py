@@ -33,8 +33,12 @@ def _store():
 
 
 def start_practice():
-    """Create a new PracticeSession and point this browser at it."""
+    """Create a new PracticeSession and point this browser at it.
+    Any earlier session for this browser is discarded (Start over)."""
     store = _store()
+    old_key = cookie.get(_KEY)
+    if old_key is not None:
+        store.delete_session(old_key)
     practice = logic.start_session(SET_ID, store.get_practice_set(SET_ID))
     key = secrets.token_urlsafe(16)
     store.save_session(key, practice)
@@ -50,6 +54,14 @@ def load_practice():
     if key is None:
         return None
     return _store().load_session(key)
+
+
+def saved_practice_lost():
+    """True when this browser points at a session the server no longer
+    has (server restarted). US-04 cannot be met across a restart until
+    real persistence exists; the interface says so instead of hiding it."""
+    key = cookie.get(_KEY)
+    return key is not None and _store().load_session(key) is None
 
 
 # --- Display state --------------------------------------------------

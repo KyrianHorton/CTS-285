@@ -2,7 +2,36 @@
 {% block content %}
 <h1>DataMan practice</h1>
 <p>Practice set: {{ set_id }}</p>
-<form method="post" action="{{ url_for('practice.start') }}">
-  <button type="submit" autofocus>Start practice</button>
-</form>
+
+{% if lost %}
+{# Text label, not color (NFR-2). Explains why progress is gone so the
+   learner is not confused (E4). #}
+<p class="feedback" role="status" id="notice">SAVED PRACTICE NOT FOUND - The app was restarted,
+  so earlier progress is gone. Progress is kept only while the app is running.</p>
+{% endif %}
+
+{% if resume and not resume.set_finished %}
+  <h2>Practice in progress</h2>
+  <p id="resume-summary">Problem {{ resume.problem_number }} of {{ resume.total_problems }}.
+     Problems finished: {{ resume.problems_finished }}.
+     {% if resume.attempts_remaining %}Attempts remaining on this problem: {{ resume.attempts_remaining }}.{% endif %}</p>
+  <form method="get" action="{{ url_for('practice.practice') }}">
+    <button type="submit" autofocus>Resume practice</button>
+  </form>
+  <form method="post" action="{{ url_for('practice.start') }}">
+    <button type="submit">Start over</button>
+  </form>
+{% elif resume and resume.set_finished %}
+  <p>You finished this practice set.</p>
+  <form method="get" action="{{ url_for('practice.results') }}">
+    <button type="submit" autofocus>See results</button>
+  </form>
+  <form method="post" action="{{ url_for('practice.start') }}">
+    <button type="submit">Start over</button>
+  </form>
+{% else %}
+  <form method="post" action="{{ url_for('practice.start') }}">
+    <button type="submit" autofocus>Start practice</button>
+  </form>
+{% endif %}
 {% endblock %}

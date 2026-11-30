@@ -1,4 +1,4 @@
-"""Flask routes for the practice slice (US-01, US-02, US-03).
+"""Flask routes for the practice slice (US-01, US-02, US-03, US-04).
 
 Routes read the request, call dataman.logic, and choose a page.
 They never compare answers or change attempt counts.
@@ -37,7 +37,12 @@ def _message(fb):
 
 @bp.get("/")
 def index():
-    return render_template("index.html", set_id=state.SET_ID)
+    # US-04: a returning learner sees saved progress and chooses to
+    # resume or start over. Reading it does not change any state.
+    session = state.load_practice()
+    resume = logic.resume_point(session) if session is not None else None
+    return render_template("index.html", set_id=state.SET_ID, resume=resume,
+                           lost=state.saved_practice_lost())
 
 
 @bp.post("/start")
