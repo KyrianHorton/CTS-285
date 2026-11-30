@@ -1,5 +1,24 @@
 # DataMan Prototype — Module 5 Flask Version
 
+## Module 5 extension: US-04 Resume practice
+
+Added one connected story: **US-04 Preserve practice state between sessions (FR-1, E1)**.
+A learner who leaves, or closes the browser, comes back to the start page and sees
+*Problem 2 of 3. Problems finished: 1. Attempts remaining on this problem: 2.* with
+**Resume practice** or **Start over**.
+
+| What | File |
+|---|---|
+| Decision note (evidence, test result, revisions, next question) | `../docs/decisions/m5-feature-extension-decision.md` |
+| Flask change | `web/routes.py` (`index`), `web/templates/index.html` |
+| Business rule | `dataman/logic.py` (`resume_point`) |
+| State / data change | `web/state.py` (persistent key cookie, Start over), `dataman/store.py` (`delete_session`) |
+| Feature + change-impact tests | `tests/test_flask_resume.py` (plus `US04ResumePoint` in `tests/test_logic.py`) |
+
+Known limit: saved practice is kept only while the app is running (no database). See the decision note.
+
+---
+
 The same practice slice from Module 4 (US-01, US-02, US-03), now running in Flask.
 No features were added. The Module 4 text version below still works and uses the same logic.
 
