@@ -1,3 +1,44 @@
+# DataMan Prototype — Module 5 Flask Version
+
+The same practice slice from Module 4 (US-01, US-02, US-03), now running in Flask.
+No features were added. The Module 4 text version below still works and uses the same logic.
+
+## Run in Codespaces
+
+From this `prototype` folder:
+
+```
+pip install -r requirements.txt
+python flask_app.py                 # open the forwarded port 5000
+python -m unittest discover tests   # logic + Flask acceptance tests
+```
+
+## Where things are (Module 5)
+
+| What | File |
+|---|---|
+| Flask entry point | `flask_app.py` (builds the app with `web.create_app()`) |
+| Routes (request/response only) | `web/routes.py`: `/`, `POST /start`, `GET /practice`, `POST /answer`, `POST /next`, `GET /results` |
+| Pages and wording (NFR-1, NFR-2) | `web/templates/` |
+| Reusable business logic | `dataman/logic.py` (same as M4, plus one fix below) |
+| Data/state boundary | `web/state.py` (session on the server in `dataman/store.py`; the cookie holds only a key) |
+| Acceptance tests against Flask | `tests/test_flask_practice.py` |
+| Implementation finding | `../docs/decisions/m5-implementation-finding.md` |
+
+## User path
+
+Start practice → answer a problem → see the CORRECT / INCORRECT feedback and attempts remaining →
+retry or select **Next problem** → see the results after the last problem.
+
+## Acceptance criterion tested
+
+**US-02 (FR-3)**, all four criteria, through Flask. The tests also cover US-01 feedback and labels,
+US-03 AC3, and the M4 sample run. Testing found that an answer resent for a finished problem
+(Back button or second tab) was still counted, which broke US-02 AC4. The fix is in `dataman/logic.py`.
+See the implementation finding for the evidence.
+
+---
+
 # DataMan Text-Only Prototype (Module 4)
 
 ## What this prototype tests
