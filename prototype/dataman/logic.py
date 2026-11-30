@@ -4,6 +4,7 @@ Traces to:
 - US-01 / FR-2  immediate correctness feedback
 - US-02 / FR-3  attempts remaining, reveal on last incorrect attempt
 - US-03 / FR-4  results after a completed practice set
+- US-04 / FR-1  where a saved practice set resumes (Module 5 extension)
 
 Rules here do not print, read input, or know where data is stored.
 They take plain values and return plain values, so any interface
@@ -69,6 +70,16 @@ class SetResults:
     total_problems: int
     correct_count: int
     attempts_by_problem: list           # list of (problem_id, attempts_used, solved)
+
+
+@dataclass(frozen=True)
+class ResumePoint:
+    """What a returning learner needs to see before resuming (US-04)."""
+    problem_number: int          # 1-based position of the current problem
+    total_problems: int
+    problems_finished: int
+    attempts_remaining: int
+    set_finished: bool
 
 
 class SetNotFinishedError(Exception):
@@ -176,3 +187,21 @@ def get_results(session):
     correct = sum(1 for _, _, solved in rows if solved)
     return SetResults(total_problems=len(rows), correct_count=correct,
                       attempts_by_problem=rows)
+
+
+def resume_point(session):
+    """US-04: describe where a saved session picks up.
+
+    Reads state only. It never changes attempts or position, so looking
+    at saved progress cannot use an attempt (US-04 AC2).
+    """
+    finished = sum(1 for s in session.states.values() if s.finished)
+    total = len(session.problems)
+    done = is_set_finished(session)
+    return ResumePoint(
+        problem_number=total if done else session.current_index + 1,
+        total_problems=total,
+        problems_finished=finished,
+        attempts_remaining=attempts_remaining(session),
+        set_finished=done,
+    )

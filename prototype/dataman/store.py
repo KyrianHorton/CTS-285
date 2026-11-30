@@ -38,13 +38,17 @@ class InMemoryStore:
         return list(self._sets[set_id])
 
     # --- Session state -------------------------------------------------
-    # STUB for US-04 (Deferred). These methods exist so the boundary is
-    # already in place, but nothing survives the program closing, and
-    # there is no learner identity (Open Question 3). The key is a
-    # plain string the caller supplies.
+    # US-04 (Module 5 extension): used to resume practice while the
+    # server is running. Still in memory only: nothing survives the
+    # program closing, and there is no learner identity (Open Question
+    # 3). The key is a plain string the caller supplies.
 
     def save_session(self, key, session):
         self._sessions[key] = session
 
     def load_session(self, key):
         return self._sessions.get(key)
+
+    def delete_session(self, key):
+        """Remove a saved session (used by Start over)."""
+        self._sessions.pop(key, None)

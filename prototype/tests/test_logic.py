@@ -90,11 +90,42 @@ class US03PracticeResults(unittest.TestCase):
                          [("P1", 1, True), ("P2", 2, False)])
 
 
+class US04ResumePoint(unittest.TestCase):
+    def test_resume_point_matches_saved_state(self):           # AC2
+        s = new_session()
+        logic.submit_answer(s, "4")
+        logic.advance(s)
+        logic.submit_answer(s, "0")                            # P2: 1 used
+        r = logic.resume_point(s)
+        self.assertEqual((r.problem_number, r.problems_finished,
+                          r.attempts_remaining, r.set_finished), (2, 1, 2, False))
+
+    def test_reading_resume_point_does_not_change_state(self):
+        s = new_session()
+        logic.submit_answer(s, "0")
+        logic.resume_point(s)
+        logic.resume_point(s)
+        self.assertEqual(s.states["P1"].attempts_used, 1)
+
+    def test_finished_set_is_reported_as_finished(self):
+        s = new_session()
+        for answer in ("4", "6"):
+            logic.submit_answer(s, answer)
+            logic.advance(s)
+        self.assertTrue(logic.resume_point(s).set_finished)
+
+
 class StoreBoundary(unittest.TestCase):
     def test_logic_runs_with_a_replacement_store(self):
         custom = InMemoryStore({"one": [Problem("X", "1 + 1", 2)]})
         s = logic.start_session("one", custom.get_practice_set("one"))
         self.assertEqual(logic.submit_answer(s, "2").outcome, logic.CORRECT)
+
+    def test_delete_session_removes_saved_state(self):
+        store = InMemoryStore()
+        store.save_session("k", new_session())
+        store.delete_session("k")
+        self.assertIsNone(store.load_session("k"))
 
 
 if __name__ == "__main__":
