@@ -10,6 +10,7 @@ still come from dataman/store.py.
 
 import os
 import secrets
+from datetime import timedelta
 
 from flask import Flask
 
@@ -24,6 +25,10 @@ def create_app(store=None, secret_key=None):
     app.config["SECRET_KEY"] = (secret_key
                                 or os.environ.get("DATAMAN_SECRET_KEY")
                                 or secrets.token_hex(16))
+    # US-04: the key cookie must outlast closing the browser, or saved
+    # practice becomes unreachable. 7 days is a prototype value; no
+    # evidence gives a number (same status as the attempt limit).
+    app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=7)
     app.extensions["dataman_store"] = store or InMemoryStore()
 
     from web.routes import bp

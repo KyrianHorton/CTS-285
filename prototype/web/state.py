@@ -10,6 +10,12 @@ but an older copy can be sent again. Replaying an old cookie would give
 back used attempts, which breaks the attempt rule (US-02). Keeping the
 counts on the server means only logic.py changes them.
 
+Revision (Module 5 extension, US-04): the key cookie is now
+persistent (session.permanent). Flask's default cookie is deleted when
+the browser closes, which made saved practice unreachable even though
+it was still on the server. See
+docs/decisions/m5-feature-extension-decision.md.
+
 Limits (accepted for this stage):
 - State is lost when the server restarts. This is the deferred FR-1 /
   US-04 gap, not a bug.
@@ -42,6 +48,7 @@ def start_practice():
     practice = logic.start_session(SET_ID, store.get_practice_set(SET_ID))
     key = secrets.token_urlsafe(16)
     store.save_session(key, practice)
+    cookie.permanent = True        # survive closing the browser (US-04)
     cookie[_KEY] = key
     clear_feedback()
     return practice
