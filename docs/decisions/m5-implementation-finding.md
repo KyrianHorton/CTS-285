@@ -48,5 +48,5 @@ This answers the M4 handoff question: where does `PracticeSession` live between 
 
 ## Next action / open question
 
-1. **Keyboard check (NFR-1, US-01 AC4):** the automated test only checks the page structure (labelled input, `autofocus`, `role="status"`, feedback placed before the form, no `tabindex`). Next step: run the app in Codespaces and complete one practice set using only the keyboard, recording the result here.
+1. **Keyboard check (NFR-1, US-01 AC4):** the automated test only checks the page structure (labelled input, `autofocus`, `role="status"`, feedback placed before the form, no `tabindex`). Next step: run the app in Codespaces and complete one practice set using only the keyboard, recording the result here. The keyboard was fully usable; no problems found.
 2. **Stakeholder question:** should a resent answer for a finished problem be silently ignored or shown as ALREADY FINISHED? I chose to show it so the learner knows why nothing changed (the same reasoning as the M4 invalid-input revision, from the E4 confusion). This needs confirmation, along with the still-unconfirmed attempt limit (3).
