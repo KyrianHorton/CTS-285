@@ -23,6 +23,8 @@ MESSAGES = {
                                "The correct answer is {answer}."),
     logic.INVALID_INPUT: ("NOT A NUMBER - Please type a whole number. "
                           "This did not use an attempt. Attempts remaining: {remaining}"),
+    logic.PROBLEM_FINISHED: ("ALREADY FINISHED - This problem is done. "
+                             "That answer was not counted. Select Next problem."),
 }
 
 

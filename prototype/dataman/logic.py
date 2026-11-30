@@ -23,6 +23,7 @@ CORRECT = "correct"
 INCORRECT_TRY_AGAIN = "incorrect_try_again"
 INCORRECT_REVEALED = "incorrect_revealed"
 INVALID_INPUT = "invalid_input"
+PROBLEM_FINISHED = "problem_finished"   # added in Module 5, see below
 
 
 @dataclass(frozen=True)
@@ -120,12 +121,20 @@ def submit_answer(session, raw_answer):
 
     Revision found by running the prototype: non-numeric input does NOT
     use an attempt. See README "Revisions caused by testing".
+
+    Revision found in Module 5 (Flask): an answer for a problem that is
+    already finished is not counted (US-02 AC4). The text loop never
+    called this for a finished problem, but a browser can (Back button,
+    second tab). See docs/decisions/m5-implementation-finding.md.
     """
     problem = current_problem(session)
     if problem is None:
         raise SetNotFinishedError("The practice set is already finished.")
 
     state = session.states[problem.problem_id]
+    if state.finished:
+        return Feedback(PROBLEM_FINISHED, 0)
+
     value = parse_answer(raw_answer)
 
     if value is None:

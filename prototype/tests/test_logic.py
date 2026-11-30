@@ -58,6 +58,16 @@ class US02RemainingAttempts(unittest.TestCase):
         self.assertEqual(fb.outcome, logic.INVALID_INPUT)
         self.assertEqual(s.states["P1"].attempts_used, 0)
 
+    def test_answer_after_finished_is_not_counted(self):
+        # Module 5 finding: a browser can resend an answer after the
+        # problem is finished.
+        s = new_session()
+        logic.submit_answer(s, "4")
+        fb = logic.submit_answer(s, "5")
+        self.assertEqual(fb.outcome, logic.PROBLEM_FINISHED)
+        self.assertEqual(s.states["P1"].attempts_used, 1)
+        self.assertTrue(s.states["P1"].solved)
+
 
 class US03PracticeResults(unittest.TestCase):
     def test_results_hidden_until_set_finished(self):

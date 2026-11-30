@@ -22,6 +22,9 @@ MESSAGES = {
                                "The correct answer is {answer}."),
     logic.INVALID_INPUT: ("NOT A NUMBER - Please type a whole number. "
                           "This did not use an attempt. Attempts remaining: {remaining}"),
+    # The text loop never sends an answer for a finished problem, but
+    # every outcome code needs a message.
+    logic.PROBLEM_FINISHED: "ALREADY FINISHED - That answer was not counted.",
 }
 
 

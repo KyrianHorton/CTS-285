@@ -113,7 +113,9 @@ class US02AttemptsInFlask(FlaskPracticeTest):
         post an answer again for a problem that is already finished."""
         self.start()
         self.answer("12")
-        self.answer("12")
+        page = self.answer("5")
+        self.assertIn("ALREADY FINISHED", page)
+        self.assertNotIn("Try again", page)
         self.assertEqual(self.server_session().states["A1"].attempts_used, 1)
 
     def test_resubmit_after_reveal_is_not_counted(self):        # AC3 + AC4
