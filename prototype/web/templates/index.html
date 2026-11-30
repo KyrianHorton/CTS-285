@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>DataMan practice</h1>
+<p>Practice set: {{ set_id }}</p>
+<form method="post" action="{{ url_for('practice.start') }}">
+  <button type="submit" autofocus>Start practice</button>
+</form>
+{% endblock %}

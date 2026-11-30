@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Problem {{ number }} of {{ total }} - DataMan{% endblock %}
+{% block content %}
+<h1>Problem {{ number }} of {{ total }}</h1>
+<p id="problem" data-problem-id="{{ problem.problem_id }}">{{ problem.prompt }} = ?</p>
+
+{# Feedback comes before the form so it is read first. role="status"
+   lets screen readers announce it (NFR-1). Text label, not color (NFR-2). #}
+{% if message %}
+<p class="feedback" role="status" id="feedback">{{ message }}</p>
+{% endif %}
+
+{% if finished %}
+  <form method="post" action="{{ url_for('practice.next_problem') }}">
+    <button type="submit" autofocus>Next problem</button>
+  </form>
+{% else %}
+  <p id="attempts">Attempts remaining: {{ remaining }}</p>
+  <form method="post" action="{{ url_for('practice.answer') }}">
+    <label for="answer">Your answer</label>
+    <input id="answer" name="answer" type="text" inputmode="numeric"
+           autocomplete="off" required autofocus>
+    <button type="submit">Check answer</button>
+  </form>
+{% endif %}
+{% endblock %}

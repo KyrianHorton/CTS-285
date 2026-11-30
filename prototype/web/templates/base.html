@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}DataMan Practice{% endblock %}</title>
+  <style>
+    /* No color is used to carry meaning (NFR-2). Focus outline is kept
+       visible for keyboard users (NFR-1). */
+    body { font-family: sans-serif; max-width: 36rem; margin: 2rem auto; line-height: 1.5; }
+    :focus { outline: 3px solid; outline-offset: 2px; }
+    .feedback { font-weight: bold; border: 2px solid; padding: .5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
