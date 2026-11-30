@@ -137,10 +137,15 @@ class US03ResultsInFlask(FlaskPracticeTest):
 
 class StateBoundary(FlaskPracticeTest):
     def test_cookie_holds_only_key_and_display_state(self):
+        # Revised in the US-04 extension: the cookie is now persistent,
+        # so Flask adds its own "_permanent" flag. The rule being tested
+        # is unchanged: no attempts or progress are stored in the cookie.
         self.start()
         self.answer("1")
         with self.client.session_transaction() as cookie:
-            self.assertEqual(set(cookie), {"practice_key", "last_feedback"})
+            self.assertEqual(set(cookie) - {"_permanent"},
+                             {"practice_key", "last_feedback"})
+            self.assertNotIn("attempts_used", str(dict(cookie)))
 
     def test_lost_server_state_returns_to_start(self):
         """Server restart = empty store. Expected FR-1 gap, not a crash."""
