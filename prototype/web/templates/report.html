@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Practice Report</h1>
+
+{% if message %}
+<p role="status">{{ message }}</p>
+{% endif %}
+
+{% if results %}
+<p>Correct: {{ results.correct_count }} of {{ results.total_problems }}</p>
+<table>
+<tr><th>Problem</th><th>Attempts</th><th>Status</th></tr>
+{% for problem_id, attempts, solved in results.attempts_by_problem %}
+<tr>
+<td>{{ problem_id }}</td>
+<td>{{ attempts }}</td>
+<td>{{ "Correct" if solved else "Answer revealed" }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+
+<p><a href="{{ url_for('practice.practice') }}">Practice</a></p>
+<p><a href="{{ url_for('practice.index') }}">Back to home</a></p>
+{% endblock %}

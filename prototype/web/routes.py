@@ -102,3 +102,22 @@ def results():
     except logic.SetNotFinishedError:      # US-03 AC3
         return redirect(url_for("practice.practice"))
     return render_template("results.html", results=summary)
+
+
+@bp.get("/report")
+def report():
+    session = state.load_practice()
+    message = None
+    summary = None
+
+    if session is None:
+        message = "No practice session has been started."
+    else:
+        try:
+            summary = logic.get_results(session)
+        except logic.SetNotFinishedError:
+            message = "Finish the practice set to view your results."
+
+    return render_template("report.html",
+                           results=summary,
+                           message=message)
